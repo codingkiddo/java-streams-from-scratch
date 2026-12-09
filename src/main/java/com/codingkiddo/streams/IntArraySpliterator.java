@@ -20,18 +20,12 @@ public final class IntArraySpliterator implements MyIntSpliterator {
 
 	@Override
 	public boolean tryAdvance(IntConsumer action) {
-
 		Objects.requireNonNull(action);
-
 		if (index < fence) {
-
 			int value = array[index++];
-
 			action.accept(value);
-
 			return true;
 		}
-
 		return false;
 	}
 
@@ -47,5 +41,10 @@ public final class IntArraySpliterator implements MyIntSpliterator {
 	@Override
 	public long estimateSize() {
 	    return (long) (fence - index);
+	}
+
+	@Override
+	public int characteristics() {
+		return ORDERED | SIZED | NONNULL;
 	}
 }
